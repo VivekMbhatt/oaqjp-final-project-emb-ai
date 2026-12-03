@@ -14,15 +14,15 @@ def emotion_detector_route():
 
     response = emotion_detector(text_to_analyze)
 
+    if response['dominant_emotion'] is None:
+        return "Invalid text! Please try again!"
+
     anger = response['anger']
     disgust = response['disgust']
     fear = response['fear']
     joy = response['joy']
     sadness = response['sadness']
     dominant_emotion = response['dominant_emotion']
-
-    if dominant_emotion is None:
-        return "Invalid text! Please try again."
 
     return (
         "For the given statement, the system response is "
